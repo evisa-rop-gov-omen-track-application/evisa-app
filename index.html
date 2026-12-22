@@ -1,53 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Track Your Application - EVISA-APP</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Applicationالتأشيرة الإلكترونية العمانية)</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Track Your Application</h1>
-    <p class="subtitle">EVISA-APP — Local Demo Project</p>
+  <header class="site_header header_flex">
+    <h2>
+      Oman e Visa (التأشيرة الإلكترونية العمانية)</h2>
+    <div class="menu_wrap">
+      <button id="topRightBurgerBtn" type="button" class="burger_btn" aria-label="Menu">☰</button>
+      <div id="topRightMenu" class="burger_menu right_menu">
+        <button id="toggleDataTopBtn" type="button" class="menu_item">Know your Visa Type</button>
+        <button id="uploadFromTopBtn" type="button" class="menu_item">Track Your Application</button>
+        <button id="clearFromTopBtn" type="button" class="menu_item">Share Your Experience</button>
+      </div>
+    </div>
+  </header>
 
-    <form id="trackForm">
-      <div class="field">
-        <label for="appNumber">Visa Application Number (*)</label>
-        <input type="text" id="appNumber" placeholder="e.g. 100067186633" required />
+  <main class="page_container">
+    <section class="status_card">
+      <h3>Track Your Application</h3>
+
+      <label for="visaAppNo">Visa Application Number</label>
+      <input id="visaAppNo" type="text" maxlength="20" value="100067186633">
+
+      <label for="travelDocNo">Travel Document Number</label>
+      <input id="travelDocNo" type="text" maxlength="20" value="E00503715">
+
+      <label for="nationalitySelect">Document's Nationality</label>
+      <select id="nationalitySelect" class="nationality_select">
+        <option value="NONE">-- Select Document’s Nationality --</option>
+        <option value="ETH" selected>ETHIOPIA</option>
+        <option value="OMN">OMAN</option>
+        <option value="ARE">UNITED ARAB EMIRATES</option>
+        <option value="SAU">SAUDI ARABIA</option>
+        <option value="KEN">KENYA</option>
+        <option value="USA">UNITED STATES OF AMERICA</option>
+        <option value="GBR">UNITED KINGDOM</option>
+      </select>
+
+      <label for="textVerificationInput">Text Verification</label>
+      <div class="captcha_row">
+        <div id="captchaDisplay" class="captcha_box" aria-label="Verification code">----</div>
+        <button id="refreshCaptchaBtn" type="button" class="refresh_btn">↻</button>
+      </div>
+      <input
+        id="textVerificationInput"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="4"
+        placeholder="ከላይ ያለውን 4 ቁጥር አስገባ"
+      >
+
+      <div class="btn_row">
+        <button id="checkBtn" type="button" class="check_btn">Check</button>
+        <button id="clearBtn" type="button" class="clear_btn">Clear</button>
       </div>
 
-      <div class="field">
-        <label for="docNumber">Travel Document Number (*)</label>
-        <input type="text" id="docNumber" placeholder="e.g. E00503715" required />
+      <span id="errorSpantrack" class="errorSpantrack"></span>
+      <div id="statusBox" class="status_box" aria-live="polite"></div>
+
+      <div class="result_wrapper">
+        <table class="resultTable" id="resultTable">
+          <thead>
+            <tr class="resultRow">
+              <th class="resultCellHead">Visa Application Number</th>
+              <th class="resultCellHead">Travel Document Nationality</th>
+              <th class="resultCellHead">Travel Document Number</th>
+              <th class="resultCellHead">Text Verification</th>
+              <th class="resultCellHead">Status</th>
+              <th class="resultCellHead">Upload</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
       </div>
 
-      <div class="field">
-        <label for="nationality">Document's Nationality (*)</label>
-        <select id="nationality" required>
-          <option value="">-- Select Nationality --</option>
-          <option value="ETH">ETHIOPIA</option>
-          <option value="OMN">OMAN</option>
-          <option value="KEN">KENYA</option>
-        </select>
-      </div>
+      <input id="localUploadInput" type="file" accept=".pdf,.png,.jpg,.jpeg" style="display: none;">
+    </section>
+  </main>
 
-      <div class="field captcha-box">
-        <span id="captchaCode" class="captcha-code">0213</span>
-        <button type="button" id="refreshCaptcha">↻</button>
-        <input type="text" id="captchaInput" placeholder="Enter code" maxlength="4" required />
-      </div>
-
-      <div class="actions">
-        <button type="reset" class="btn-clear">Clear</button>
-        <button type="submit" class="btn-search">Search</button>
-      </div>
-    </form>
-
-    <div id="resultBox"></div>
+  <div class="bottom_left_wrap">
+    <button id="bottomLeftBurgerBtn" type="button" class="burger_btn bottom_burger" aria-label="Quick Menu">☰</button>
+    <div id="bottomLeftMenu" class="burger_menu left_up_menu">
+      <button id="toggleDataBottomBtn" type="button" class="menu_item">Copyrigh</button>
+      <button id="clearFromBottomBtn" type="button" class="menu_item">Clear Storage</button>
+    </div>
   </div>
 
-  <!-- Firebase SDK -->
-  <script type="module" src="app.js"></script>
+  <footer class="site_footer">
+    <p>-</p>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
